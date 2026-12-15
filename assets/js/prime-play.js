@@ -190,9 +190,13 @@
     var MIXED = [0, 1, 2, 2, 0, 1, 1, 2, 0];
     var offsets = MIXED.slice(), tick = 0, stopped = false, timer = null;
 
-    function paint() {
+    // Restart the progress bars with a single reflow; the first paint at page load skips it.
+    function paint(restart) {
       ads.forEach(function (a, i) { var b = BRANDS[(tick + offsets[i]) % 3]; a.textContent = b[0]; a.style.background = b[1]; });
-      bars.forEach(function (b) { b.classList.remove('run'); void b.offsetWidth; b.classList.add('run'); });
+      if (restart === false) return;
+      bars.forEach(function (b) { b.classList.remove('run'); });
+      void wall.offsetWidth;
+      bars.forEach(function (b) { b.classList.add('run'); });
     }
     function setNote(text, kind) { note.textContent = text; note.className = 'pp-note' + (kind ? ' ' + kind : ''); }
     function setStopped(on) {
@@ -229,7 +233,7 @@
       if (stopped) { setNote('All screens stopped in one click. Press GO to resume.', 'bad'); earn('stop'); }
       else setNote('Screens resumed.');
     });
-    paint();
+    paint(false);
   })();
 
   /* ---------- 4. Setup quiz ---------- */

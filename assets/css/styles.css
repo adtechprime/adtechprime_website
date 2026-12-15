@@ -38,9 +38,9 @@
   --ok: #3DD68C;
   --warn: #F5B84A;
 
-  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-display: "Sora", Arial, sans-serif;
+  --font-body: "Instrument Sans", Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
 
   --gutter: clamp(16px, 5vw, 80px);
   --section-y: clamp(64px, 9vw, 120px);
@@ -305,7 +305,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .clients-row { display: flex; flex-direction: column; gap: 14px; padding-block: 28px; }
 .clients-list {
   display: flex; flex-wrap: wrap; gap: 10px 32px;
-  font-family: var(--font-display); font-weight: 600; font-size: clamp(18px, 2vw, 24px); color: #6A7892; letter-spacing: -0.01em;
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(18px, 2vw, 24px); color: #5F6D86; letter-spacing: -0.01em;
 }
 @media (min-width: 960px) {
   .clients-row { flex-direction: row; align-items: center; gap: 56px; padding-block: 34px; }

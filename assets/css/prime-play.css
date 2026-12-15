@@ -534,3 +534,30 @@ html { scroll-padding-top: calc(var(--header-h) + 64px); }
 .pp-faq-item p { padding: 0 32px 20px 0; font-size: 16px; line-height: 1.65; color: var(--ink-2); }
 .pp-faq-item p a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .pp-faq-item summary::after, .pp-link .ic { transition: none; } }
+
+/* ---------- Industry pages (brief round 3) ---------- */
+.pp-pain { font-family: var(--font-display); font-size: clamp(19px, 1.8vw, 23px); font-weight: 500; line-height: 1.35; color: #fff; max-width: 32em; }
+.pp-pairs { display: grid; gap: 16px; padding: 0; list-style: none; }
+@media (min-width: 900px) { .pp-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+.pp-pairs li { display: grid; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: #fff; }
+.pp-pairs p { padding: 20px 24px; font-size: 16px; line-height: 1.55; }
+.pp-pairs .mono { display: block; margin-bottom: 6px; font-size: 12px; letter-spacing: 0.02em; }
+.pp-need { font-weight: 500; color: var(--ink); background: var(--ground); }
+.pp-need .mono { color: var(--muted); font-weight: 400; }
+.pp-give { color: var(--ink-2); }
+.pp-give .mono { color: var(--blue); }
+.pp-note-light { color: var(--muted); }
+.pp-faq-more { margin-top: 20px; }
+
+.pp-industries { display: grid; gap: 20px; padding: 0; list-style: none; }
+@media (min-width: 720px) { .pp-industries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .pp-industries { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pp-industries li > a, .pp-industries li > div {
+  display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 28px; border-radius: var(--radius);
+  background: #fff; border: 1px solid var(--line); color: var(--ink); transition: border-color .2s ease;
+}
+.pp-industries li > a:hover, .pp-industries li > a:focus-visible { border-color: var(--blue); color: var(--ink); }
+.pp-industries h2 { font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.25; }
+.pp-industries p { flex: 1; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.pp-industries li > a:hover .pp-link .ic { transform: translateX(3px); }
+.pp-industries-other > div { background: var(--ground); border-style: dashed; }
